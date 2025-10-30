@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Richard Studio — Soluções Digitais de Alto Padrão</title>
+  <meta name="description" content="Richard Studio — excelência em tecnologia, design e inovação para empresas de grande porte. Contato via WhatsApp: +55 33 99876-5259." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0b0b0b;
+      --dark: #121212;
+      --gold: #c9a13d;
+      --light-gold: #e0c878;
+      --gray: #d1d1d1;
+      --text: #f9f9f9;
+      --max-width: 1300px;
+      --gap: 24px;
+    }
+    * {margin:0;padding:0;box-sizing:border-box;}
+    html,body{height:100%}
+    body {
+      background: var(--black);
+      color: var(--text);
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* Header */
+    header {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:18px 6%;
+      background: rgba(10,10,10,0.92);
+      backdrop-filter: blur(6px);
+      position:sticky;top:0;z-index:40;border-bottom:1px solid rgba(255,255,255,0.04);
+    }
+    .logo{font-weight:700;font-size:1.6rem;color:var(--light-gold);letter-spacing:1px}
+
+    /* Desktop nav */
+    nav{display:flex;align-items:center;gap:18px}
+    nav a{color:var(--text);text-decoration:none;font-weight:500;margin-left:18px}
+    .btn-whatsapp{background:var(--gold);color:#000;padding:10px 18px;border-radius:28px;font-weight:700;box-shadow:0 6px 18px rgba(201,161,61,0.18)}
+
+    /* Mobile menu button */
+    .menu-btn{display:none;background:transparent;border:0;color:var(--text);font-size:1.4rem}
+
+    /* Hero */
+    .hero{background:linear-gradient(to bottom right,#000,#111);text-align:center;padding:140px 6% 100px;position:relative;background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1600&q=80');background-size:cover;background-position:center}
+    .hero::after{content:'';position:absolute;inset:0;background:rgba(0,0,0,0.7)}
+    .hero > *{position:relative;z-index:2}
+    .hero h1{font-size:2.6rem;color:var(--light-gold);margin-bottom:14px}
+    .hero p{font-size:1.02rem;color:var(--gray);max-width:720px;margin:0 auto 28px}
+
+    /* Sections */
+    section{max-width:var(--max-width);margin:0 auto;padding:80px 6%}
+    section h2{text-align:center;color:var(--light-gold);font-size:2rem;margin-bottom:18px}
+    section p{color:var(--gray);max-width:900px;margin:0 auto 20px;text-align:center}
+
+    /* Services grid */
+    .services{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap)}
+    .service-card{background:#181818;padding:34px;border-radius:12px;text-align:left;border:1px solid rgba(255,255,255,0.04);transition:transform .28s,box-shadow .28s}
+    .service-card:hover{transform:translateY(-6px);box-shadow:0 14px 40px rgba(0,0,0,0.6)}
+    .service-title{color:var(--light-gold);font-size:1.05rem;margin-bottom:8px}
+    .service-desc{color:var(--gray);font-size:0.95rem}
+
+    /* Testimonials */
+    .testimonials{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;align-items:start}
+    .testimonial-card{background:#151515;padding:22px;border-radius:12px;border:1px solid rgba(255,255,255,0.04)}
+    .testimonial-card img{width:56px;height:56px;border-radius:50%;object-fit:cover;border:2px solid rgba(201,161,61,0.12)}
+    .testimonial-name{color:var(--light-gold);font-weight:700}
+    .testimonial-role{color:var(--gray);font-size:13px}
+    .testimonial-text{color:var(--gray);margin-top:12px;font-size:0.95rem;line-height:1.5}
+
+    /* Clients logos area (desktop) */
+    .client-logos{display:flex;flex-wrap:wrap;justify-content:center;gap:36px;align-items:center}
+    .client-logos img{width:120px;filter:grayscale(100%) brightness(0.8);transition:transform .25s,filter .25s}
+    .client-logos img:hover{filter:none;transform:scale(1.05)}
+
+    .contact-box{background:#1a1a1a;border-radius:14px;padding:42px;text-align:center;max-width:720px;margin:0 auto;border:1px solid rgba(255,255,255,0.04)}
+
+    footer{text-align:center;padding:28px;color:rgba(255,255,255,0.6);background:#000;border-top:1px solid rgba(255,255,255,0.04)}
+
+    /* Responsive styles */
+    @media (max-width:1100px){
+      .services{grid-template-columns:repeat(2,1fr)}
+      .testimonials{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:768px){
+      header{padding:12px 5%}
+      .menu-btn{display:inline-block}
+      nav{position:fixed;top:0;right:-100%;height:100%;width:280px;background:linear-gradient(180deg,#080808,#121212);flex-direction:column;padding:70px 20px;box-shadow:-20px 0 40px rgba(0,0,0,0.6);transition:right .28s;z-index:60}
+      nav.open{right:0}
+      nav a{margin:14px 0;font-size:16px}
+      .btn-whatsapp{margin-top:14px}
+
+      .hero{padding:100px 6% 80px}
+      .hero h1{font-size:1.8rem}
+      .hero p{font-size:0.96rem}
+
+      section{padding:60px 6%}
+      .services{grid-template-columns:1fr}
+      .testimonials{grid-auto-flow:column;grid-auto-columns:80%;overflow-x:auto;padding-bottom:8px;gap:16px}
+      .testimonial-card{min-width:260px}
+
+      .client-logos img{width:90px}
+    }
+    @media (max-width:420px){
+      .hero{padding:80px 5% 60px}
+      .hero h1{font-size:1.4rem}
+      .hero p{font-size:0.9rem}
+      .service-card{padding:22px}
+      .contact-box{padding:28px}
+    }
+
+    /* Utility for accessible hidden text */
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">RICHARD STUDIO</div>
+    <button class="menu-btn" aria-expanded="false" aria-controls="main-nav" id="menuToggle">☰<span class="sr-only">Abrir menu</span></button>
+    <nav id="main-nav">
+      <a href="#sobre">Sobre</a>
+      <a href="#servicos">Serviços</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#contato">Contato</a>
+      <a href="https://wa.me/553398765259" class="btn-whatsapp" target="_blank">WhatsApp</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Excelência em Soluções Digitais para Grandes Empresas</h1>
+    <p>A <strong>Richard Studio</strong> é referência nacional em tecnologia e design corporativo. Atuamos há anos desenvolvendo sites, sistemas e estratégias digitais para marcas que lideram seus mercados.</p>
+    <a href="https://wa.me/553398765259" class="btn-whatsapp" target="_blank">Entre em Contato Agora</a>
+  </section>
+
+  <section id="sobre">
+    <h2>Sobre a Richard Studio</h2>
+    <p>Com mais de <strong>1 milhão de clientes impactados</strong> e centenas de projetos entregues, a Richard Studio é um ecossistema digital completo. Unimos tecnologia, design e marketing para oferecer soluções escaláveis e de alto desempenho.</p>
+    <p>Nosso foco é impulsionar empresas por meio da inovação, excelência visual e estratégias digitais que entregam resultados reais e mensuráveis.</p>
+  </section>
+
+  <section id="servicos">
+    <h2>Nossos Serviços</h2>
+    <div class="services" role="list">
+      <div class="service-card" role="listitem">
+        <div class="service-title">Desenvolvimento Web</div>
+        <div class="service-desc">Sites institucionais, sistemas empresariais e plataformas sob medida com alta performance e segurança.</div>
+      </div>
+      <div class="service-card" role="listitem">
+        <div class="service-title">Design Corporativo</div>
+        <div class="service-desc">Identidade visual premium, branding e materiais que fortalecem a imagem da sua marca.</div>
+      </div>
+      <div class="service-card" role="listitem">
+        <div class="service-title">Marketing Estratégico</div>
+        <div class="service-desc">Gestão de tráfego, SEO e campanhas integradas para expandir seu alcance e aumentar conversões.</div>
+      </div>
+      <div class="service-card" role="listitem">
+        <div class="service-title">Consultoria e Suporte</div>
+        <div class="service-desc">Assessoria contínua com foco em crescimento, inovação e otimização digital de processos.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clientes" class="clients">
+    <h2>Clientes que Confiaram e Aprovaram</h2>
+    <div class="testimonials" aria-live="polite">
+      <div class="testimonial-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <img src="https://i.pravatar.cc/80?img=32" alt="Mariana Alves" />
+          <div>
+            <div class="testimonial-name">Mariana Alves</div>
+            <div class="testimonial-role">Diretora de Marketing — Grupo Nova</div>
+          </div>
+        </div>
+        <div class="testimonial-text">“A Richard Studio transformou nossa presença digital. O projeto foi entregue no prazo, com excelente comunicação e resultados reais em performance e conversão.”</div>
+        <div style="margin-top:10px;color:var(--gold);font-weight:700">★★★★★</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <img src="https://i.pravatar.cc/80?img=47" alt="Felipe Rocha" />
+          <div>
+            <div class="testimonial-name">Felipe Rocha</div>
+            <div class="testimonial-role">CEO — TecnoCorp</div>
+          </div>
+        </div>
+        <div class="testimonial-text">“Profissionalismo e atenção ao detalhe. A equipe entregou uma solução robusta que integrou nosso sistema legado e melhorou significativamente a experiência do usuário.”</div>
+        <div style="margin-top:10px;color:var(--gold);font-weight:700">★★★★★</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <img src="https://i.pravatar.cc/80?img=12" alt="Ana Beatriz" />
+          <div>
+            <div class="testimonial-name">Ana Beatriz</div>
+            <div class="testimonial-role">Gerente de E-commerce — LojaX</div>
+          </div>
+        </div>
+        <div class="testimonial-text">“Excelente atendimento e pós-venda. As melhorias no SEO e performance aumentaram nosso tráfego em poucas semanas.”</div>
+        <div style="margin-top:10px;color:var(--gold);font-weight:700">★★★★★</div>
+      </div>
+
+      <div class="testimonial-card">
+        <div style="display:flex;gap:12px;align-items:center">
+          <img src="https://i.pravatar.cc/80?img=5" alt="Carlos Mendes" />
+          <div>
+            <div class="testimonial-name">Carlos Mendes</div>
+            <div class="testimonial-role">CTO — FinTech Alpha</div>
+          </div>
+        </div>
+        <div class="testimonial-text">“Solução técnica impecável e equipe confiável. Recomendamos para projetos críticos e de grande escala.”</div>
+        <div style="margin-top:10px;color:var(--gold);font-weight:700">★★★★★</div>
+      </div>
+    </div>
+
+    <div style="margin-top:34px;text-align:center">
+      <div class="client-logos" aria-hidden="true">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Logo_Tesla.svg" alt="Logo cliente" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/fa/Apple_logo_black.svg" alt="Logo cliente" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/4/44/Microsoft_logo.svg" alt="Logo cliente" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2f/Google_2015_logo.svg" alt="Logo cliente" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/08/Samsung_logo.svg" alt="Logo cliente" />
+      </div>
+    </div>
+  </section>
+
+  <section id="contato">
+    <h2>Entre em Contato</h2>
+    <div class="contact-box">
+      <p>Deseja levar sua empresa a outro patamar? Nossa equipe está pronta para atender sua demanda com exclusividade e excelência.</p>
+      <a href="https://wa.me/553398765259" class="btn-whatsapp" target="_blank">📱 Fale no WhatsApp: +55 33 99876-5259</a>
+      <p style="margin-top:10px">Ou envie um e-mail para: <a href="mailto:contato@richardstudio.com" style="color:var(--light-gold);text-decoration:none;">contato@richardstudio.com</a></p>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="year"></span> Richard Studio — Excelência Digital e Inovação Empresarial.
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const mainNav = document.getElementById('main-nav');
+    menuToggle.addEventListener('click', ()=>{
+      const isOpen = mainNav.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    // Enable swipe/drag for testimonials on touch devices
+    (function(){
+      const testContainer = document.querySelector('.testimonials');
+      if(!testContainer) return;
+      let isDown=false,startX,scrollLeft;
+      testContainer.addEventListener('mousedown',e=>{isDown=true;testContainer.classList.add('active');startX=e.pageX - testContainer.offsetLeft;scrollLeft=testContainer.scrollLeft});
+      testContainer.addEventListener('mouseleave',()=>{isDown=false;testContainer.classList.remove('active')});
+      testContainer.addEventListener('mouseup',()=>{isDown=false;testContainer.classList.remove('active')});
+      testContainer.addEventListener('mousemove',e=>{if(!isDown) return;e.preventDefault;const x=e.pageX - testContainer.offsetLeft;const walk=(x-startX)*2;testContainer.scrollLeft=scrollLeft-walk});
+      // touch events
+      let touchStartX=0,touchScrollStart=0;
+      testContainer.addEventListener('touchstart',e=>{touchStartX=e.touches[0].pageX;touchScrollStart=testContainer.scrollLeft});
+      testContainer.addEventListener('touchmove',e=>{const dx=e.touches[0].pageX - touchStartX;testContainer.scrollLeft = touchScrollStart - dx});
+    })();
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
